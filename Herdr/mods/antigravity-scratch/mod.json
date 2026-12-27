@@ -1,0 +1,18 @@
+{
+  "place": "none",
+  "title": "New Antigravity Session on Scratch Space",
+  "overlay": {
+    "kind": "popup",
+    "frame": "none",
+    "width": 1,
+    "height": 1
+  },
+  "palette": [
+    {
+      "title": "New Antigravity session on scratch space",
+      "command": "mod.open",
+      "args": { "name": "antigravity-scratch" },
+      "words": "antigravity agy scratch session new tab"
+    }
+  ]
+}

@@ -98,6 +98,21 @@ function Invoke-Git {
     }
 }
 
+function Get-FileSha256 {
+    param([Parameter(Mandatory = $true)][string]$Path)
+
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    $stream = [System.IO.File]::OpenRead($Path)
+    try {
+        $hashBytes = $sha256.ComputeHash($stream)
+        return [BitConverter]::ToString($hashBytes).Replace('-', '')
+    }
+    finally {
+        $stream.Dispose()
+        $sha256.Dispose()
+    }
+}
+
 function Test-FilesEqual {
     param(
         [Parameter(Mandatory = $true)][string]$PathA,
@@ -108,9 +123,7 @@ function Test-FilesEqual {
         return $false
     }
 
-    $hashA = (Get-FileHash -LiteralPath $PathA -Algorithm SHA256).Hash
-    $hashB = (Get-FileHash -LiteralPath $PathB -Algorithm SHA256).Hash
-    return ($hashA -eq $hashB)
+    return ((Get-FileSha256 -Path $PathA) -eq (Get-FileSha256 -Path $PathB))
 }
 
 function Test-DirectoryEqual {
