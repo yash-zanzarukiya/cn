@@ -1,0 +1,24 @@
+{
+  "branchPrefix": "backup/",
+  "remote": "origin",
+  "stateDir": "{LocalAppData}\\cn-backup",
+  "worktreeDir": "{LocalAppData}\\cn-backup\\worktree",
+  "logFile": "{LocalAppData}\\cn-backup\\sync.log",
+  "maxLogKB": 512,
+  "defaultScheduleTime": "00:01",
+  "taskNamePrefix": "ContainerBackup-",
+  "items": [
+    {
+      "name": "PowerShell 7 Profile",
+      "source": "{MyDocuments}\\PowerShell\\Microsoft.PowerShell_profile.ps1",
+      "destination": "Powershell\\PowerShell\\Microsoft.PowerShell_profile.ps1",
+      "optional": true
+    },
+    {
+      "name": "Windows PowerShell 5.1 Profile",
+      "source": "{MyDocuments}\\WindowsPowerShell\\Microsoft.PowerShell_profile.ps1",
+      "destination": "Powershell\\WindowsPowerShell\\Microsoft.PowerShell_profile.ps1",
+      "optional": true
+    }
+  ]
+}
