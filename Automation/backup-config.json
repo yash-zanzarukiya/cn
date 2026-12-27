@@ -67,6 +67,48 @@
       "source": "{UserProfile}\\.config\\herdr-app\\mods\\last-agent-alert\\mod.json",
       "destination": "Herdr\\mods\\last-agent-alert\\mod.json",
       "optional": true
+    },
+    {
+      "name": "AGENTS.md",
+      "source": "{RepoRoot}\\AGENTS.md",
+      "destination": "AGENTS.md",
+      "optional": true
+    },
+    {
+      "name": "Automation",
+      "source": "{RepoRoot}\\Automation",
+      "destination": "Automation",
+      "optional": true
+    },
+    {
+      "name": "Fonts",
+      "source": "{RepoRoot}\\Fonts",
+      "destination": "Fonts",
+      "optional": true
+    },
+    {
+      "name": "General",
+      "source": "{RepoRoot}\\General",
+      "destination": "General",
+      "optional": true
+    },
+    {
+      "name": "NightTab",
+      "source": "{RepoRoot}\\NightTab",
+      "destination": "NightTab",
+      "optional": true
+    },
+    {
+      "name": "Notes",
+      "source": "{RepoRoot}\\Notes",
+      "destination": "Notes",
+      "optional": true
+    },
+    {
+      "name": "Raycast",
+      "source": "{RepoRoot}\\Raycast",
+      "destination": "Raycast",
+      "optional": true
     }
   ]
 }

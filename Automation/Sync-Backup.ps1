@@ -24,11 +24,15 @@ if (-not $ConfigPath) {
 function Resolve-BackupPath {
     param([Parameter(Mandatory = $true)][string]$PathTemplate)
 
-    $resolved = $PathTemplate `
-        -replace '\{MyDocuments\}', [Environment]::GetFolderPath('MyDocuments') `
-        -replace '\{UserProfile\}', [Environment]::GetFolderPath('UserProfile') `
-        -replace '\{AppData\}', [Environment]::GetFolderPath('ApplicationData') `
-        -replace '\{LocalAppData\}', [Environment]::GetFolderPath('LocalApplicationData')
+    $resolved = $PathTemplate
+    $resolved = $resolved.Replace('{MyDocuments}', [Environment]::GetFolderPath('MyDocuments'))
+    $resolved = $resolved.Replace('{UserProfile}', [Environment]::GetFolderPath('UserProfile'))
+    $resolved = $resolved.Replace('{AppData}', [Environment]::GetFolderPath('ApplicationData'))
+    $resolved = $resolved.Replace('{LocalAppData}', [Environment]::GetFolderPath('LocalApplicationData'))
+
+    if ($script:RepoRoot) {
+        $resolved = $resolved.Replace('{RepoRoot}', $script:RepoRoot)
+    }
 
     return [Environment]::ExpandEnvironmentVariables($resolved)
 }
@@ -157,6 +161,7 @@ function Test-DirectoryEqual {
 # --- Main ---
 $script:DryRun = [bool]$DryRun
 $script:LogFile = $null
+$script:RepoRoot = Split-Path -Parent $PSScriptRoot
 
 try {
     if (-not (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
@@ -177,6 +182,10 @@ try {
     $deviceInfo = $null
     if (Test-Path -LiteralPath $deviceFile -PathType Leaf) {
         $deviceInfo = Get-Content -LiteralPath $deviceFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    }
+
+    if ($deviceInfo -and $deviceInfo.repoRoot) {
+        $script:RepoRoot = [string]$deviceInfo.repoRoot
     }
 
     if (-not $DeviceName) {
@@ -264,6 +273,11 @@ try {
 
         if ($isDir) {
             if (Test-Path -LiteralPath $destPath) {
+                $srcFull = (Resolve-Path -LiteralPath $srcPath).Path.TrimEnd('\')
+                $dstFull = (Resolve-Path -LiteralPath $destPath).Path.TrimEnd('\')
+                if ([string]::Equals($srcFull, $dstFull, [System.StringComparison]::OrdinalIgnoreCase)) {
+                    throw "Refusing to mirror directory '$itemName' onto itself: $srcFull"
+                }
                 Remove-Item -LiteralPath $destPath -Recurse -Force
             }
             $destParent = Split-Path -Parent $destPath

@@ -1,10 +1,10 @@
 # Automated Backup Setup
 
-Backs up configured files (currently PowerShell 7 and Windows PowerShell 5.1 profiles) once a day to a per-machine orphan git branch (`backup/<device-name>`).
+Backs up configured live system configs (PowerShell profiles, Herdr config/mods) and container assets (`AGENTS.md`, `Automation/`, `Fonts/`, `General/`, `NightTab/`, `Notes/`, `Raycast/`) once a day to a per-machine orphan git branch (`backup/<device-name>`).
 
 ## How it works
 - Each machine uses a dedicated git worktree in `%LOCALAPPDATA%\cn-backup\worktree` so the scheduled task never touches `main` or uncommitted files in this repo.
-- Each machine pushes only to its own orphan branch `backup/<device-name>` (no `Fonts/` duplication, zero merge conflicts).
+- Each machine pushes only to its own orphan branch `backup/<device-name>` (a full copy of that device's configs and container assets, zero merge conflicts).
 - If nothing changed since the last run, no commit or push happens.
 - If a run commits offline, the next run automatically retries pushing unpushed commits.
 - Logs are written to `%LOCALAPPDATA%\cn-backup\sync.log`.
@@ -37,6 +37,7 @@ Get-Content "$env:LOCALAPPDATA\cn-backup\sync.log" -Tail 30
 
 ## Add more files or folders later
 Edit `Automation/backup-config.json` and add an entry to `items`. Supported path tokens:
+- `{RepoRoot}` (the local clone root containing `Automation/`)
 - `{MyDocuments}` (handles OneDrive-redirected Documents automatically)
 - `{UserProfile}`
 - `{AppData}`
