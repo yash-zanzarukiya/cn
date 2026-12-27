@@ -1,0 +1,114 @@
+{
+  "branchPrefix": "backup/",
+  "remote": "origin",
+  "stateDir": "{LocalAppData}\\cn-backup",
+  "worktreeDir": "{LocalAppData}\\cn-backup\\worktree",
+  "logFile": "{LocalAppData}\\cn-backup\\sync.log",
+  "maxLogKB": 512,
+  "defaultScheduleTime": "00:01",
+  "taskNamePrefix": "ContainerBackup-",
+  "items": [
+    {
+      "name": "PowerShell 7 Profile",
+      "source": "{MyDocuments}\\PowerShell\\Microsoft.PowerShell_profile.ps1",
+      "destination": "Powershell\\PowerShell\\Microsoft.PowerShell_profile.ps1",
+      "optional": true
+    },
+    {
+      "name": "Windows PowerShell 5.1 Profile",
+      "source": "{MyDocuments}\\WindowsPowerShell\\Microsoft.PowerShell_profile.ps1",
+      "destination": "Powershell\\WindowsPowerShell\\Microsoft.PowerShell_profile.ps1",
+      "optional": true
+    },
+    {
+      "name": "Herdr Keys",
+      "source": "{UserProfile}\\.config\\herdr-app\\keys.json",
+      "destination": "Herdr\\keys.json",
+      "optional": true
+    },
+    {
+      "name": "Herdr Settings",
+      "source": "{UserProfile}\\.config\\herdr-app\\settings.json",
+      "destination": "Herdr\\settings.json",
+      "optional": true
+    },
+    {
+      "name": "Herdr Mod: open-explorer (main.js)",
+      "source": "{UserProfile}\\.config\\herdr-app\\mods\\open-explorer\\main.js",
+      "destination": "Herdr\\mods\\open-explorer\\main.js",
+      "optional": true
+    },
+    {
+      "name": "Herdr Mod: open-explorer (mod.json)",
+      "source": "{UserProfile}\\.config\\herdr-app\\mods\\open-explorer\\mod.json",
+      "destination": "Herdr\\mods\\open-explorer\\mod.json",
+      "optional": true
+    },
+    {
+      "name": "Herdr Mod: antigravity-scratch (main.js)",
+      "source": "{UserProfile}\\.config\\herdr-app\\mods\\antigravity-scratch\\main.js",
+      "destination": "Herdr\\mods\\antigravity-scratch\\main.js",
+      "optional": true
+    },
+    {
+      "name": "Herdr Mod: antigravity-scratch (mod.json)",
+      "source": "{UserProfile}\\.config\\herdr-app\\mods\\antigravity-scratch\\mod.json",
+      "destination": "Herdr\\mods\\antigravity-scratch\\mod.json",
+      "optional": true
+    },
+    {
+      "name": "Herdr Mod: last-agent-alert (main.js)",
+      "source": "{UserProfile}\\.config\\herdr-app\\mods\\last-agent-alert\\main.js",
+      "destination": "Herdr\\mods\\last-agent-alert\\main.js",
+      "optional": true
+    },
+    {
+      "name": "Herdr Mod: last-agent-alert (mod.json)",
+      "source": "{UserProfile}\\.config\\herdr-app\\mods\\last-agent-alert\\mod.json",
+      "destination": "Herdr\\mods\\last-agent-alert\\mod.json",
+      "optional": true
+    },
+    {
+      "name": "AGENTS.md",
+      "source": "{RepoRoot}\\AGENTS.md",
+      "destination": "AGENTS.md",
+      "optional": true
+    },
+    {
+      "name": "Automation",
+      "source": "{RepoRoot}\\Automation",
+      "destination": "Automation",
+      "optional": true
+    },
+    {
+      "name": "Fonts",
+      "source": "{RepoRoot}\\Fonts",
+      "destination": "Fonts",
+      "optional": true
+    },
+    {
+      "name": "General",
+      "source": "{RepoRoot}\\General",
+      "destination": "General",
+      "optional": true
+    },
+    {
+      "name": "NightTab",
+      "source": "{RepoRoot}\\NightTab",
+      "destination": "NightTab",
+      "optional": true
+    },
+    {
+      "name": "Notes",
+      "source": "{RepoRoot}\\Notes",
+      "destination": "Notes",
+      "optional": true
+    },
+    {
+      "name": "Raycast",
+      "source": "{RepoRoot}\\Raycast",
+      "destination": "Raycast",
+      "optional": true
+    }
+  ]
+}
