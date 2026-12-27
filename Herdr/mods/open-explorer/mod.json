@@ -1,0 +1,18 @@
+{
+  "place": "none",
+  "title": "Open in Explorer",
+  "overlay": {
+    "kind": "popup",
+    "frame": "none",
+    "width": 1,
+    "height": 1
+  },
+  "palette": [
+    {
+      "title": "Open focused pane folder in Explorer",
+      "command": "mod.open",
+      "args": { "name": "open-explorer" },
+      "words": "explorer folder open reveal windows"
+    }
+  ]
+}

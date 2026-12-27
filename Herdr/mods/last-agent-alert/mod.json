@@ -1,0 +1,18 @@
+{
+  "place": "none",
+  "title": "Go to Last Agent Alert",
+  "overlay": {
+    "kind": "popup",
+    "frame": "none",
+    "width": 1,
+    "height": 1
+  },
+  "palette": [
+    {
+      "title": "Go to last agent notification",
+      "command": "mod.open",
+      "args": { "name": "last-agent-alert" },
+      "words": "agent notification alert blocked done recent jump"
+    }
+  ]
+}

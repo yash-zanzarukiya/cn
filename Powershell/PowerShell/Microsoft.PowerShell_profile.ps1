@@ -1,7 +1,6 @@
 # Agents
 function c { claude --dangerously-skip-permissions @args }
 function a { agy --dangerously-skip-permissions @args }
-function ar { agy --conversation --dangerously-skip-permissions @args }
 
 # Git
 function gs { git status }
